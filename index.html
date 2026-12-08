@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados — Corta-Mato Escolar Concelhio</title>
+<style>
+:root{--azul:#0b5cad;--azul-esc:#08427d;--fundo:#f3f5f9;--cartao:#fff;--texto:#16202c;--suave:#5b6878;--linha:#e2e7ef;--ouro:#d4a017;--prata:#9aa4ae;--bronze:#b87333;--ok:#1d8a4e;--aviso:#c27c0e}
+@media (prefers-color-scheme:dark){:root{--fundo:#0f141b;--cartao:#18202b;--texto:#e7edf5;--suave:#9aa8b8;--linha:#27313f;--azul:#4d9be6}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.4}
+header{background:linear-gradient(135deg,#0b5cad,#08427d);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:980px;margin:auto}
+header h1{margin:0 0 4px;font-size:clamp(1.25rem,4vw,1.8rem)}
+header p{margin:0;opacity:.85;font-size:.92rem}
+.upd{margin-top:8px;font-size:.8rem;opacity:.8}
+main{max-width:980px;margin:auto;padding:14px 16px 60px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);padding:9px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+nav.tabs button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);font:inherit;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--linha);background:var(--cartao);color:var(--texto);padding:6px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--linha)}
+.dot.terminada{background:var(--ok)}.dot.a-decorrer{background:var(--aviso);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.card{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.card h2{margin:0 0 2px;font-size:1.1rem}
+.meta{color:var(--suave);font-size:.84rem;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--suave);border-bottom:2px solid var(--linha);padding:6px}
+td{padding:7px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
+td.n,th.n{text-align:center;white-space:nowrap}
+.pos{display:inline-block;min-width:28px;text-align:center;font-weight:700;border-radius:6px;padding:1px 4px}
+.p1{background:var(--ouro);color:#fff}.p2{background:var(--prata);color:#fff}.p3{background:var(--bronze);color:#fff}
+.esc{color:var(--suave);font-size:.85rem}
+.small{font-size:.8rem;color:var(--suave)}
+.vazio{color:var(--suave);text-align:center;padding:18px}
+.docs a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--linha);color:var(--azul);text-decoration:none;font-weight:600}
+.docs a:hover{text-decoration:underline}
+.badge{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--linha);color:var(--suave);vertical-align:middle;margin-left:6px}
+.badge.terminada{background:#d9f2e3;color:#14683a}.badge.a-decorrer{background:#fdecc8;color:#8a5a06}
+@media (max-width:560px){.hide-sm{display:none}td,th{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="t"></h1><p id="s"></p><div class="upd" id="u"></div></div></header>
+<main>
+<nav class="tabs" id="tabs">
+<button data-t="ind" class="on">Individuais</button><button data-t="col">Coletivos</button><button data-t="esc">Escolas</button><button data-t="docs">Documentos</button>
+</nav>
+<div id="v"></div>
+</main>
+<script>
+var DADOS = {"evento":{"nome":"Corta-Mato Escolar Concelhio","local":"Parque Augusto Pólvora - Maçã","data":"","anoLetivo":"2026-2027","organizacao":""},"atualizado":"2026-12-08T21:18:54.939Z","escaloes":[{"id":"BenjaminsF","nome":"Benjamins Femininos","curto":"Benjamins F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"BenjaminsM","nome":"Benjamins Masculinos","curto":"Benjamins M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"Infantil AF","nome":"Infantil A Femininos","curto":"Infantil A F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"Infantil AM","nome":"Infantil A Masculinos","curto":"Infantil A M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"Infantil BF","nome":"Infantil B Femininos","curto":"Infantil B F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"Infantil BM","nome":"Infantil B Masculinos","curto":"Infantil B M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"IniciadoF","nome":"Iniciados Femininos","curto":"Iniciados F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"IniciadoM","nome":"Iniciados Masculinos","curto":"Iniciados M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"JuvenilF","nome":"Juvenis Femininos","curto":"Juvenis F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"JuvenilM","nome":"Juvenis Masculinos","curto":"Juvenis M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"JuniorF","nome":"Juniores Femininos","curto":"Juniores F","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]},{"id":"JuniorM","nome":"Juniores Masculinos","curto":"Juniores M","estado":"por realizar","inscritos":0,"chegados":null,"classificacao":[]}],"coletivas":[{"nome":"Benjamins","estado":"por realizar","atletasPorEscalao":3,"contaTotal":false,"classificacao":[]},{"nome":"Infantil A F","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Infantil A M","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Infantil B F","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Infantil B M","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Iniciados F","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Iniciados M","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Juvenis F","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Juvenis M","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Juniores F","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]},{"nome":"Juniores M","estado":"por realizar","atletasPorEscalao":6,"contaTotal":true,"classificacao":[]}],"escolas":{"completo":false,"grupos":[{"nome":"Benjamins","contaTotal":false,"estado":"por realizar"},{"nome":"Infantil A F","contaTotal":true,"estado":"por realizar"},{"nome":"Infantil A M","contaTotal":true,"estado":"por realizar"},{"nome":"Infantil B F","contaTotal":true,"estado":"por realizar"},{"nome":"Infantil B M","contaTotal":true,"estado":"por realizar"},{"nome":"Iniciados F","contaTotal":true,"estado":"por realizar"},{"nome":"Iniciados M","contaTotal":true,"estado":"por realizar"},{"nome":"Juvenis F","contaTotal":true,"estado":"por realizar"},{"nome":"Juvenis M","contaTotal":true,"estado":"por realizar"},{"nome":"Juniores F","contaTotal":true,"estado":"por realizar"},{"nome":"Juniores M","contaTotal":true,"estado":"por realizar"}],"classificacao":[]},"documentos":[]};
+var aba = "ind", escSel = null, termo = "";
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function n(s){return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function cls(s){return String(s||"").replace(/\s+/g,"-");}
+function pos(p){return '<span class="pos '+(p<=3?"p"+p:"")+'">'+p+'</span>';}
+function badge(est){var t={"terminada":"Final","a decorrer":"A decorrer","por realizar":"Por realizar"}[est]||est;return '<span class="badge '+cls(est)+'">'+e(t)+'</span>';}
+function cab(){
+  var ev=DADOS.evento;document.getElementById("t").textContent=ev.nome;
+  var d="";if(ev.data){var x=new Date(ev.data+"T12:00:00");d=x.toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"});}
+  document.getElementById("s").textContent=[ev.local,d,ev.anoLetivo?"Ano letivo "+ev.anoLetivo:""].filter(Boolean).join(" · ");
+  document.getElementById("u").textContent="Atualizado: "+new Date(DADOS.atualizado).toLocaleString("pt-PT",{dateStyle:"short",timeStyle:"short"});
+  document.title="Resultados — "+ev.nome;
+}
+function tabelaInd(linhas,comEscalao){
+  var temTempo=linhas.some(function(l){return l.tempo;});
+  var h='<table><thead><tr><th class="n">Pos.</th><th class="n">Dorsal</th><th>Atleta</th>'+(comEscalao?'<th>Escalão</th>':'')+(temTempo?'<th class="n hide-sm">Tempo</th>':'')+'<th class="n">Pts</th></tr></thead><tbody>';
+  linhas.forEach(function(l){h+='<tr><td class="n">'+pos(l.pos)+'</td><td class="n">'+e(l.dorsal)+'</td><td><b>'+e(l.nome)+'</b><div class="esc">'+e(l.escola)+'</div></td>'+(comEscalao?'<td class="esc">'+e(l.escalao)+'</td>':'')+(temTempo?'<td class="n hide-sm">'+e(l.tempo)+'</td>':'')+'<td class="n">'+e(l.pontos)+'</td></tr>';});
+  return h+'</tbody></table>';
+}
+function vInd(){
+  var es=DADOS.escaloes;
+  if(!escSel||!es.some(function(x){return x.id===escSel;})){var f=es.filter(function(x){return x.classificacao.length;});escSel=(f[f.length-1]||es[0]||{}).id;}
+  var h='<input class="search" id="q" placeholder="Procurar atleta, dorsal ou escola…" value="'+e(termo)+'">';
+  if(termo){
+    var t=n(termo),res=[];
+    es.forEach(function(x){x.classificacao.forEach(function(l){if(n(l.nome).indexOf(t)>=0||String(l.dorsal)===termo.trim()||n(l.escola).indexOf(t)>=0)res.push(Object.assign({escalao:x.curto},l));});});
+    h+='<div class="card"><h2>Resultados da pesquisa</h2><div class="meta">'+res.length+' encontrados</div>'+(res.length?tabelaInd(res.slice(0,300),true):'<div class="vazio">Nada encontrado.</div>')+'</div>';
+    return h;
+  }
+  h+='<div class="chips">';
+  es.forEach(function(x){h+='<button class="chip '+(x.id===escSel?"on":"")+'" data-e="'+e(x.id)+'"><span class="dot '+cls(x.estado)+'"></span>'+e(x.curto)+'</button>';});
+  h+='</div>';
+  var x=es.filter(function(y){return y.id===escSel;})[0];
+  if(x){
+    h+='<div class="card"><h2>'+e(x.nome)+' '+badge(x.estado)+'</h2><div class="meta">Inscritos: '+x.inscritos+(x.chegados!=null?' · Classificados: '+x.chegados:'')+'</div>';
+    h+=x.classificacao.length?tabelaInd(x.classificacao):'<div class="vazio">'+(x.estado==="terminada"?"Sem classificados.":"Resultados ainda não disponíveis.")+'</div>';
+    h+='</div>';
+  }
+  return h;
+}
+function vCol(){
+  var h="";
+  DADOS.coletivas.forEach(function(g){
+    h+='<div class="card"><h2>'+e(g.nome)+' '+badge(g.estado)+'</h2><div class="meta">Contam os '+g.atletasPorEscalao+' melhores de cada escola'+(g.contaTotal?'':' · não conta para a classificação geral')+'</div>';
+    if(!g.classificacao.length){h+='<div class="vazio">Resultados ainda não disponíveis.</div></div>';return;}
+    h+='<table><thead><tr><th class="n">Pos.</th><th>Escola</th><th class="n">Pontos</th></tr></thead><tbody>';
+    g.classificacao.forEach(function(l){h+='<tr><td class="n">'+pos(l.pos)+'</td><td><b>'+e(l.escola)+'</b><div class="small">'+l.atletas.map(function(a){return e(a.nome)+" ("+a.pos+".º)";}).join(", ")+'</div></td><td class="n"><b>'+l.total+'</b></td></tr>';});
+    h+='</tbody></table></div>';
+  });
+  return h||'<div class="vazio">Sem classificações coletivas.</div>';
+}
+function vEsc(){
+  var s=DADOS.escolas,h='<div class="card"><h2>Classificação geral por escola '+badge(s.completo?"terminada":"a decorrer")+'</h2><div class="meta">Soma das classificações coletivas'+(s.completo?'':' — provisória')+'</div>';
+  if(!s.classificacao.length)return h+'<div class="vazio">Ainda sem resultados.</div></div>';
+  h+='<table><thead><tr><th class="n">Pos.</th><th>Escola</th>';
+  s.grupos.forEach(function(g){h+='<th class="n hide-sm">'+e(g.nome)+(g.contaTotal?'':'*')+'</th>';});
+  h+='<th class="n">Total</th></tr></thead><tbody>';
+  s.classificacao.forEach(function(l){h+='<tr><td class="n">'+pos(l.pos)+'</td><td><b>'+e(l.escola)+'</b></td>';l.porGrupo.forEach(function(v){h+='<td class="n hide-sm">'+(v==null?"–":(v||""))+'</td>';});h+='<td class="n"><b>'+l.total+'</b></td></tr>';});
+  h+='</tbody></table>';
+  if(s.grupos.some(function(g){return !g.contaTotal;}))h+='<p class="small">* não conta para o total.</p>';
+  return h+'</div>';
+}
+function vDocs(){
+  var d=DADOS.documentos||[];if(!d.length)return '<div class="vazio">Ainda não há documentos.</div>';
+  var tipos=[];d.forEach(function(x){if(tipos.indexOf(x.tipo)<0)tipos.push(x.tipo);});
+  return tipos.map(function(t){return '<div class="card docs"><h2>'+e(t)+'</h2>'+d.filter(function(x){return x.tipo===t;}).map(function(x){return '<a href="'+e(x.caminho)+'" target="_blank" rel="noopener"><span>'+e(x.titulo)+'</span><span>PDF ↓</span></a>';}).join("")+'</div>';}).join("");
+}
+function render(){
+  cab();
+  document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===aba);});
+  var v=document.getElementById("v");
+  v.innerHTML={ind:vInd,col:vCol,esc:vEsc,docs:vDocs}[aba]();
+  var q=document.getElementById("q");
+  if(q){q.oninput=function(){termo=q.value;var p=q.selectionStart;render();var q2=document.getElementById("q");q2.focus();q2.setSelectionRange(p,p);};}
+}
+document.getElementById("tabs").onclick=function(ev){var b=ev.target.closest("button");if(b){aba=b.getAttribute("data-t");render();}};
+document.getElementById("v").onclick=function(ev){var b=ev.target.closest("[data-e]");if(b){escSel=b.getAttribute("data-e");render();}};
+function atualizar(){
+  if(location.protocol==="file:")return;
+  fetch("dados/resultados.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.atualizado!==DADOS.atualizado){DADOS=d;render();}}).catch(function(){});
+}
+render();
+setInterval(atualizar,60000);
+</script>
+</body>
+</html>
